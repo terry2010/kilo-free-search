@@ -1,0 +1,15 @@
+{
+  "name": "kilo-free-search",
+  "version": "0.1.0",
+  "description": "Keyless multi-engine web search tools for Kilo CLI — 25 engines, failure-aware fallback, consensus, no API key",
+  "type": "module",
+  "main": "./index.js",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "free-search-core": "^0.2.10",
+    "zod": "^3.24.0"
+  },
+  "files": ["index.js", "LICENSE", "README.md"],
+  "keywords": ["kilo", "kilocode", "opencode", "plugin", "web-search", "mcp"]
+}
