@@ -1,0 +1,11 @@
+{
+  "mcp": {
+    "free-search": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "free-mcp-search"
+      ]
+    }
+  }
+}
