@@ -68,10 +68,13 @@ export default async function FreeSearchPlugin() {
           url: z.string().url().describe("the page URL to fetch"),
         },
         async execute(args, ctx) {
-          const page = await fetchPage(args.url, { cfg, signal: ctx.abort });
-          if (!page.ok) return `fetch failed: ${page.error ?? "unknown error"}${page.class ? ` [${page.class}]` : ""}`;
-          const text = (page.text ?? "").slice(0, 12000);
-          return `# ${page.title ?? args.url}\n${page.finalUrl && page.finalUrl !== args.url ? `(redirected to ${page.finalUrl})\n` : ""}\n${text}`;
+          try {
+            const page = await fetchPage({ url: args.url, maxChars: 12000 });
+            const text = (page.text ?? "").slice(0, 12000);
+            return `Fetched: ${page.finalUrl} (${page.chars} chars${page.truncated ? ", truncated" : ""})\n\n${text}`;
+          } catch (error) {
+            return `fetch failed: ${error.message}`;
+          }
         },
       },
 

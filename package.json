@@ -1,6 +1,6 @@
 {
   "name": "kilo-free-search",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Keyless multi-engine web search tools for Kilo CLI \u2014 25 engines, failure-aware fallback, consensus, no API key",
   "type": "module",
   "main": "./index.js",
@@ -18,11 +18,30 @@
     "README.md"
   ],
   "keywords": [
-    "kilo",
-    "kilocode",
-    "opencode",
-    "plugin",
     "web-search",
-    "mcp"
-  ]
+    "opencode",
+    "kilo",
+    "plugin",
+    "kilocode",
+    "mcp",
+    "search-engine",
+    "keyless",
+    "no-api-key",
+    "free-search-api",
+    "ai-agent",
+    "coding-agent",
+    "llm-tools",
+    "agent-tools",
+    "tavily-alternative",
+    "multi-engine",
+    "fallback",
+    "webscraping",
+    "search-api",
+    "opencode-plugin"
+  ],
+  "scripts": {
+    "test": "node --test test/e2e.test.js",
+    "test:e2e": "node --test test/e2e.test.js"
+  },
+  "homepage": "https://github.com/terry2010/kilo-free-search"
 }
