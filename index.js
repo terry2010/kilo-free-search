@@ -49,12 +49,12 @@ export default async function FreeSearchPlugin() {
           if (args.timeRange) input.timeRange = args.timeRange;
           if (args.all === true) {
             const fanout = await scheduler.searchAll(input);
-            const sections = fanout.engines.map((e) => {
-              if (!e.ok) return `## ${e.engine} — failed: ${e.error}${e.class ? ` [${e.class}]` : ""}`;
+            const sections = fanout.byEngine.map((e) => {
+              if (!e.ok) return `## ${e.id} — failed: ${e.error}${e.class ? ` [${e.class}]` : ""}`;
               const lines = e.sources.slice(0, 5).map((s, i) => `${i + 1}. ${s.title ?? "(no title)"}\n   ${s.url}${s.snippet ? `\n   ${s.snippet}` : ""}`).join("\n");
-              return `## ${e.engine} — ${e.count} result(s) in ${e.ms}ms\n${lines || "(no results)"}`;
+              return `## ${e.id} — ${e.count} result(s) in ${e.ms}ms\n${lines || "(no results)"}`;
             });
-            return `Consensus fan-out for "${args.query}" across ${fanout.engines.length} engine(s):\n\n` + sections.join("\n\n");
+            return `Consensus fan-out for "${args.query}" across ${fanout.byEngine.length} engine(s):\n\n` + sections.join("\n\n");
           }
           const result = await scheduler.search(input);
           return fmtSearch(result);

@@ -49,3 +49,12 @@ test("e2e free_search_test reports engine health matrix", { timeout: 120000 }, a
   const text = typeof out === "string" ? out : JSON.stringify(out);
   assert.ok(/bing|ddg|keenable|tavily/i.test(text), `probe output missing engines: ${text.slice(0, 150)}`);
 });
+
+test("e2e free_search fan-out: all:true returns consensus breakdown live", { timeout: 120000 }, async () => {
+  const tools = await loadTools();
+  const ctx = { abort: new AbortController().signal };
+  const out = await tools.free_search.execute({ query: "opencode", all: true }, ctx);
+  const text = typeof out === "string" ? out : JSON.stringify(out);
+  assert.ok(text.length > 100, `fan-out output thin: ${text.slice(0, 150)}`);
+  console.log(`  [e2e] kilo fan-out output ${text.length} chars`);
+});
