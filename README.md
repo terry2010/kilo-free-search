@@ -39,7 +39,7 @@ If you prefer MCP (or are auditing the difference), the same engine chain is ava
 ```jsonc
 {
   "mcp": {
-    "free-search": { "command": "npx", "args": ["-y", "free-mcp-search"] }
+    "free-search": { "command": "npx", "args": ["-y", "@free-search/mcp"] }
   }
 }
 ```

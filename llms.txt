@@ -25,6 +25,6 @@ In plain words: this npm package plugs into Kilo CLI (the opencode fork) and giv
 
 ## Family links
 
-- https://github.com/terry2010/free-mcp-search — stdio MCP server shell
+- https://github.com/terry2010/free-search-mcp — canonical stdio MCP server shell (@free-search/mcp)
 - https://github.com/terry2010/free-search-core — shared engine-chain library
 - https://github.com/terry2010/free-search-cli — terminal CLI shell

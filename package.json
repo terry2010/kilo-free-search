@@ -1,6 +1,6 @@
 {
   "name": "kilo-free-search",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Keyless multi-engine web search tools for Kilo CLI — 25 engines, failure-aware fallback, consensus, no API key",
   "type": "module",
   "main": "./index.js",
