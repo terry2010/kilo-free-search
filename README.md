@@ -1,5 +1,11 @@
 # free-search for Kilo Code
 
+[![npm](https://img.shields.io/npm/v/kilo-free-search)](https://www.npmjs.com/package/kilo-free-search)
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![engines](https://img.shields.io/badge/keyless%20engines-25-blue)](https://github.com/terry2010/free-search-core)
+[![llms.txt](https://img.shields.io/badge/llms.txt-agent--readable-purple)](llms.txt)
+
+
 **Zero-config web search for Kilo CLI & VS Code extension.** 25 keyless engines with failure-aware fallback, cross-engine consensus verification, page fetching, and live engine health probes. No API key. No account. Works with any model — including fully local ones. *(Unofficial community integration, not affiliated with Kilo/Anaconda.)*
 
 ## Install (native plugin — recommended)

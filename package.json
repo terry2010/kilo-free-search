@@ -1,6 +1,6 @@
 {
   "name": "kilo-free-search",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Keyless multi-engine web search tools for Kilo CLI — 25 engines, failure-aware fallback, consensus, no API key",
   "type": "module",
   "main": "./index.js",
@@ -43,5 +43,11 @@
     "test": "node --test test/plugin.test.js",
     "test:e2e": "node --test test/e2e.test.js"
   },
-  "homepage": "https://github.com/terry2010/kilo-free-search"
+  "homepage": "https://github.com/terry2010/kilo-free-search",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/terry2010/kilo-free-search.git",
+    "directory": "."
+  },
+  "bugs": "https://github.com/terry2010/kilo-free-search/issues"
 }
