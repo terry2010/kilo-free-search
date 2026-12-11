@@ -15,10 +15,10 @@ async function loadTools() {
   return plugin.tool;
 }
 
-test("e2e plugin registers the free_search/free_fetch/free_probe trio", async () => {
+test("e2e plugin registers the free_search/free_fetch/free_search_test trio", async () => {
   const tools = await loadTools();
   const names = Object.keys(tools).sort();
-  assert.deepEqual(names, ["free_fetch", "free_probe", "free_search"], `tool roster: ${names}`);
+  assert.deepEqual(names, ["free_fetch", "free_search", "free_search_test"], `tool roster: ${names}`);
   for (const [name, t] of Object.entries(tools)) {
     assert.ok(typeof t.execute === "function", `${name} missing execute()`);
     assert.ok(typeof t.description === "string" && t.description.length > 30, `${name} description thin`);
@@ -42,10 +42,10 @@ test("e2e free_fetch executes live on example.com", { timeout: 60000 }, async ()
   assert.ok(/documentation examples|example domain/i.test(text), `fetch output wrong: ${text.slice(0, 150)}`);
 });
 
-test("e2e free_probe reports engine health matrix", { timeout: 120000 }, async () => {
+test("e2e free_search_test reports engine health matrix", { timeout: 120000 }, async () => {
   const tools = await loadTools();
   const ctx = { abort: new AbortController().signal };
-  const out = await tools.free_probe.execute({}, ctx);
+  const out = await tools.free_search_test.execute({}, ctx);
   const text = typeof out === "string" ? out : JSON.stringify(out);
   assert.ok(/bing|ddg|keenable|tavily/i.test(text), `probe output missing engines: ${text.slice(0, 150)}`);
 });

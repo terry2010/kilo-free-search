@@ -1,5 +1,5 @@
 // kilo-free-search — native Kilo CLI plugin (v0 legacy contract).
-// Registers free_search / free_fetch / free_probe as first-class tools,
+// Registers free_search / free_fetch / free_search_test as first-class tools,
 // powered by free-search-core's 25 keyless engines with failure-aware fallback.
 // No MCP server, no spawn, no API key — everything runs in-process.
 import { z } from "zod";
@@ -78,7 +78,7 @@ export default async function FreeSearchPlugin() {
         },
       },
 
-      free_probe: {
+      free_search_test: {
         description:
           "Live health probe of the search engine chain: which engines work in the current network right now — per-engine latency, result counts, failure classes. Pass engine to probe one, omit to probe all usable engines in parallel.",
         args: {

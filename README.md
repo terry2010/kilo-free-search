@@ -46,14 +46,14 @@ The native plugin is the better integration on Kilo: first-class bare tool names
 |---|---|
 | `free_search` | Web search across 25 keyless engines with failure-aware fallback. `all: true` fans out across engines for consensus verification — reserve for correctness-critical facts. `timeRange` for time-sensitive queries. |
 | `free_fetch` | Fetch any URL → extracted main text. |
-| `free_probe` | Live probe: per-engine latency, result counts, failure classes. |
+| `free_search_test` | Live probe: per-engine latency, result counts, failure classes. |
 
 ## Why, when Kilo has built-in websearch?
 
 - **Off by default where it matters** — built-in `websearch` is only auto-enabled for Kilo's own provider; with third-party or **local models it's off**, and enabling it requires an Exa/Parallel key or a Kilo account. free-search needs neither.
 - **Consensus** — built-in websearch is one pipeline; it can't answer "how many independent engines agree?"
 - **Quota firewall** — searches consume no account quota, ever.
-- **Transparency** — per-engine probe diagnostics (`free_probe`) show exactly which engines work in your network right now.
+- **Transparency** — per-engine probe diagnostics (`free_search_test`) show exactly which engines work in your network right now.
 
 ## Local / offline stack
 
