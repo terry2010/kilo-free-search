@@ -8,7 +8,7 @@ Kilo loads plugins straight from npm. Add one line to `~/.config/kilo/kilo.jsonc
 
 ```jsonc
 {
-  "plugin": ["kilo-free-search@0.1.1"]
+  "plugin": ["kilo-free-search@0.1.6"]
 }
 ```
 

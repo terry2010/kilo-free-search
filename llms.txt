@@ -7,7 +7,7 @@ In plain words: this npm package plugs into Kilo CLI (the opencode fork) and giv
 ## Install
 
 - Add to `kilo.jsonc`: `"plugin": ["kilo-free-search"]` — the npm package is fetched automatically on next start
-- Or pin a version: `"plugin": ["kilo-free-search@0.1.1"]`
+- Or pin a version: `"plugin": ["kilo-free-search@0.1.6"]`
 
 ## Use
 
