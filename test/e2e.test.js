@@ -40,6 +40,9 @@ test("e2e free_fetch executes live on example.com", { timeout: 60000 }, async ()
   const out = await tools.free_fetch.execute({ url: "https://example.com" }, ctx);
   const text = typeof out === "string" ? out : JSON.stringify(out);
   assert.ok(/documentation examples|example domain/i.test(text), `fetch output wrong: ${text.slice(0, 150)}`);
+  const out2 = await tools.free_fetch.execute({ url: "https://httpbin.org/html" }, ctx);
+  const text2 = typeof out2 === "string" ? out2 : JSON.stringify(out2);
+  assert.ok(/moby-?dick|herman melville/i.test(text2), `atypical-page fetch wrong: ${text2.slice(0, 150)}`);
 });
 
 test("e2e free_search_test reports engine health matrix", { timeout: 120000 }, async () => {
@@ -48,6 +51,12 @@ test("e2e free_search_test reports engine health matrix", { timeout: 120000 }, a
   const out = await tools.free_search_test.execute({}, ctx);
   const text = typeof out === "string" ? out : JSON.stringify(out);
   assert.ok(/bing|ddg|keenable|tavily/i.test(text), `probe output missing engines: ${text.slice(0, 150)}`);
+  const okIds = new Set([...text.matchAll(/^- (\w[\w-]*): ok ·/gm)].map((m) => m[1]));
+  const inactiveIds = new Set([...text.matchAll(/^- (\w[\w-]*): (?:cooling down|not usable)/gm)].map((m) => m[1]));
+  for (const id of inactiveIds) assert.ok(!okIds.has(id), `${id} reported both ok and inactive — false-alive masking!`);
+  assert.ok(okIds.size >= 1, "probe reported zero ok engines — fleet fully dead?");
+  const statusLines = [...text.matchAll(/^- \w[\w-]*: (?:ok|failed|skipped) ·/gm)];
+  assert.ok(statusLines.length >= 5, `probe exercised only ${statusLines.length} engines — coverage regression`);
 });
 
 test("e2e free_search fan-out: all:true returns consensus breakdown live", { timeout: 120000 }, async () => {
