@@ -1,30 +1,69 @@
 # kilo-free-search
 
-> Native Kilo CLI plugin for keyless multi-engine web search — free_search/free_fetch/free_search_test as first-class tools, no API keys. Part of the free-search family.
+> Native Kilo CLI plugin for keyless multi-engine web search — `free_search` / `free_fetch` / `free_search_test` as first-class in-process tools, no API keys, no MCP server, no spawn. Part of the free-search family.
 
-In plain words: this npm package plugs into Kilo CLI (the opencode fork) and gives the agent web search, page fetch and engine health probe tools that need no API key and work behind restrictive networks.
+In plain words: this npm package plugs into Kilo CLI (the opencode fork) and gives the agent web search, page fetch and engine health probe tools that need no API key and work behind restrictive networks. Unlike the family's MCP shells, tools register natively inside Kilo — fastest path, bare tool names, zero cold-start.
 
 ## Install
 
-- Add to `kilo.jsonc`: `"plugin": ["kilo-free-search"]` — the npm package is fetched automatically on next start
-- Or pin a version: `"plugin": ["kilo-free-search@0.1.6"]`
+- Add to `kilo.jsonc` (global `~/.config/kilo/kilo.jsonc` or project `.kilo/kilo.json`):
+  ```jsonc
+  { "plugin": ["kilo-free-search"] }
+  ```
+- **Version strategy**: omit `@version` to track latest automatically; pin `kilo-free-search@x.y.z` only when you need a frozen snapshot. Kilo has no `kilo plugin` command — the config file is the manager (add/remove the array entry; presence = enabled).
+- Requires Node.js >= 20 and Kilo CLI.
 
 ## Use
 
-- Tools register as first-class kilo tools: `free_search` (args: query, all, timeRange), `free_fetch` (url), `free_search_test` (engine optional)
+- Tools register as first-class kilo tools: `free_search` (args: `query`, `all`, `timeRange`), `free_fetch` (`url`), `free_search_test` (`engine` optional)
+- `free_search` with `all: true` fans out across engines for consensus verification — reserve for correctness-critical facts
+- `free_search_test` live-probes which engines are alive in the current network (per-engine latency, result counts, failure classes)
 - Especially valuable with local/third-party models: kilo's built-in websearch is disabled for non-Kilo providers, so this plugin is the only search path
-- npm: https://www.npmjs.com/package/kilo-free-search
+- Verify install: `kilo run "which search engines are alive in my network"` — the probe tool answering means the plugin is live
+
+## MCP alternative
+
+If you prefer MCP over the native plugin, the same engine chain is available as an MCP server — merge under the `mcp` key instead:
+
+```jsonc
+{ "mcp": { "free-search": { "command": "npx", "args": ["-y", "@free-search/mcp"] } } }
+```
+
+The native plugin is the better Kilo integration: first-class bare tool names, in-process execution (no spawn, no npx cold-start). Don't enable both — the tools would be registered twice.
+
+## Which package should I install?
+
+- **Kilo CLI user wanting search tools** → this package (native plugin, best integration on Kilo).
+- **Any other MCP host** → `@free-search/mcp` (canonical shell — every family plugin wraps it).
+- **opencode editor** → `opencode-free-search`; **pi agent** → `pi-free-search` (`pi install npm:pi-free-search -l`).
+- **Terminal/CLI use** → `free-search` (flagship), `free-search-cli`, `free-web-search`, or `@websearch/cli` (`websearch` command).
+- **web_* tool names** → `@websearch/mcp`.
 
 ## Key facts
 
-- 25 keyless engines; engines that soft-block or rate-limit cool down automatically
-- Fan-out mode (`all=true` / engine "all") queries several engines at once and ranks consensus results first
-- Honors HTTP_PROXY/HTTPS_PROXY/NO_PROXY (incl. lowercase) for engine traffic — required in CN-style networks
-- Live per-engine health probe built in — ask the agent which search engines are alive in your network
+- 25 keyless engines behind one failure-aware fallback chain; engines that soft-block or rate-limit cool down automatically (persisted across restarts)
+- Fan-out (`all=true`) queries engines in parallel and ranks cross-engine consensus first
+- Honors `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY` (incl. lowercase) — required in CN-style networks
+- Live per-engine health probe built in
 - Zero telemetry, zero accounts, zero keys for the keyless tier; optional engine keys only widen coverage
+- Zero runtime deps beyond `free-search-core@^0.2.0`
+- MIT license; unofficial community integration, not affiliated with Kilo/Anaconda
 
 ## Family links
 
-- https://github.com/terry2010/free-search-mcp — canonical stdio MCP server shell (@free-search/mcp)
-- https://github.com/terry2010/free-search-core — shared engine-chain library
-- https://github.com/terry2010/free-search-cli — terminal CLI shell
+- https://github.com/terry2010/free-search — flagship CLI + `--mcp`
+- https://github.com/terry2010/kilo-free-search — this repo
+- https://github.com/terry2010/free-search-core — shared engine-chain library (single source of truth)
+- https://github.com/terry2010/free-search-mcp — canonical MCP shell `@free-search/mcp`
+- https://github.com/terry2010/free-mcp-search — unscoped MCP shell alias
+- https://github.com/terry2010/websearch-mcp — `@websearch/mcp` / `@websearch/cli` web_* shells
+- https://github.com/terry2010/free-search-cli · free-web-search — free_* CLI twins
+- https://github.com/terry2010/claude-free-search — flagship host plugin (Claude Code + Codex/Grok marketplaces)
+- https://github.com/terry2010/copilot-free-search · junie-free-search · cline-free-search · cursor-free-search · vibe-free-search — other host integrations
+- https://github.com/terry2010/opencode-free-search · pi-free-search — native plugin siblings
+
+## Links
+
+- README: https://github.com/terry2010/kilo-free-search#readme
+- Issues: https://github.com/terry2010/kilo-free-search/issues
+- npm: https://www.npmjs.com/package/kilo-free-search

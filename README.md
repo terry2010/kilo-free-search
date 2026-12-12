@@ -14,11 +14,11 @@ Kilo loads plugins straight from npm. Add one line to `~/.config/kilo/kilo.jsonc
 
 ```jsonc
 {
-  "plugin": ["kilo-free-search@0.1.6"]
+  "plugin": ["kilo-free-search"]
 }
 ```
 
-That's it — next `kilo` run downloads and registers the tools automatically. Requires Node.js 20+.
+That's it — next `kilo` run downloads and registers the tools automatically. Requires Node.js 20+. Omit `@version` to track latest; pin `kilo-free-search@x.y.z` only for a frozen snapshot.
 
 ### Managing plugins in Kilo (read this)
 
@@ -64,6 +64,17 @@ The native plugin is the better integration on Kilo: first-class bare tool names
 ## Local / offline stack
 
 Pairs naturally with local models (Ollama, LM Studio, or any OpenAI-compatible endpoint — configure under `provider` in the same config file): local inference + keyless search = a complete agent environment with zero cloud dependency for retrieval.
+
+## Family
+
+Part of the [free-search](https://github.com/terry2010/free-search) family — one keyless engine layer (`free-search-core`), many ways to use it:
+
+- [free-search](https://www.npmjs.com/package/free-search) — flagship CLI + `--mcp`
+- [@free-search/mcp](https://www.npmjs.com/package/@free-search/mcp) — canonical MCP shell (all family plugins wrap it)
+- [free-mcp-search](https://www.npmjs.com/package/free-mcp-search) / [@websearch/mcp](https://www.npmjs.com/package/@websearch/mcp) — MCP shell siblings
+- [free-search-cli](https://www.npmjs.com/package/free-search-cli) / [free-web-search](https://www.npmjs.com/package/free-web-search) / [@websearch/cli](https://www.npmjs.com/package/@websearch/cli) — CLI packages
+- [opencode-free-search](https://www.npmjs.com/package/opencode-free-search) / [pi-free-search](https://www.npmjs.com/package/pi-free-search) — native plugin siblings
+- Host plugins on GitHub: claude-free-search (Claude Code + Codex/Grok marketplaces), copilot/junie/cline/cursor/vibe-free-search
 
 ## License
 
